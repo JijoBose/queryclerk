@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
+module Queryclerk
   # Base error class for all gem-specific failures.
   class Error < StandardError; end
 

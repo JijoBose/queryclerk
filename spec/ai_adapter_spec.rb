@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe AIRecordFinder::AIAdapter do
+RSpec.describe Queryclerk::AIAdapter do
   it "strips markdown code fences and parses JSON" do
     client = instance_double("Client")
     allow(client).to receive(:chat_completion).and_return(
@@ -23,6 +23,6 @@ RSpec.describe AIRecordFinder::AIAdapter do
 
     expect do
       described_class.new(client: client).call(system_prompt: "x", user_prompt: "y")
-    end.to raise_error(AIRecordFinder::AIResponseError)
+    end.to raise_error(Queryclerk::AIResponseError)
   end
 end

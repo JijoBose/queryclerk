@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
+module Queryclerk
   # Validates and normalizes the AI-generated query DSL.
   class DSLParser
     ALLOWED_TOP_LEVEL_KEYS = %w[filters limit sort joins].freeze

@@ -4,7 +4,7 @@ require_relative "providers/base"
 require_relative "providers/openai"
 require_relative "providers/anthropic"
 
-module AIRecordFinder
+module Queryclerk
   # Provider strategy registry. Maps a configured provider symbol to the
   # concrete transport that speaks that vendor's chat API.
   module Providers
@@ -13,9 +13,9 @@ module AIRecordFinder
       anthropic: Anthropic
     }.freeze
 
-    # @param configuration [AIRecordFinder::Configuration]
+    # @param configuration [Queryclerk::Configuration]
     # @param connection [Faraday::Connection, nil] injectable transport (tests)
-    # @return [AIRecordFinder::Providers::Base]
+    # @return [Queryclerk::Providers::Base]
     def self.build(configuration:, connection: nil)
       provider_class = REGISTRY[configuration.provider]
       unless provider_class

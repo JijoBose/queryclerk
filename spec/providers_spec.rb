@@ -3,7 +3,7 @@
 require "spec_helper"
 require "json"
 
-RSpec.describe AIRecordFinder::Providers do
+RSpec.describe Queryclerk::Providers do
   # Wires a provider to a Faraday test connection that records the outgoing
   # request into `captured` and replies with a canned response. The connection
   # is built from the configured base URL so the relative endpoint path is
@@ -22,13 +22,13 @@ RSpec.describe AIRecordFinder::Providers do
   end
 
   def config_for(provider)
-    AIRecordFinder::Configuration.new.tap do |c|
+    Queryclerk::Configuration.new.tap do |c|
       c.api_key = "secret-key"
       c.provider = provider
     end
   end
 
-  describe AIRecordFinder::Providers::OpenAI do
+  describe Queryclerk::Providers::OpenAI do
     it "posts an OpenAI chat-completions request and extracts the message content" do
       provider, captured = stubbed(
         described_class, config_for(:openai),
@@ -61,7 +61,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /Invalid API key/)
+        .to raise_error(Queryclerk::AIResponseError, /Invalid API key/)
     end
 
     it "raises AIResponseError when the response has no choices" do
@@ -72,7 +72,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing choices/)
+        .to raise_error(Queryclerk::AIResponseError, /missing choices/)
     end
 
     it "raises AIResponseError when choices is an empty array" do
@@ -83,7 +83,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing choices/)
+        .to raise_error(Queryclerk::AIResponseError, /missing choices/)
     end
 
     it "raises AIResponseError when content is null (tool_calls-only reply)" do
@@ -94,7 +94,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing choices/)
+        .to raise_error(Queryclerk::AIResponseError, /missing choices/)
     end
 
     it "raises AIResponseError when the first choice has no message" do
@@ -105,7 +105,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing choices/)
+        .to raise_error(Queryclerk::AIResponseError, /missing choices/)
     end
 
     it "surfaces the HTTP status when an error response has no message" do
@@ -117,7 +117,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /HTTP 429/)
+        .to raise_error(Queryclerk::AIResponseError, /HTTP 429/)
     end
 
     it "surfaces the HTTP status when an error body is not JSON" do
@@ -129,7 +129,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /HTTP 502/)
+        .to raise_error(Queryclerk::AIResponseError, /HTTP 502/)
     end
 
     it "raises AIResponseError when a successful body is not valid JSON" do
@@ -140,7 +140,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /not valid JSON/)
+        .to raise_error(Queryclerk::AIResponseError, /not valid JSON/)
     end
 
     it "wraps Faraday transport errors as AIResponseError" do
@@ -151,11 +151,11 @@ RSpec.describe AIRecordFinder::Providers do
       provider = described_class.new(configuration: cfg, connection: connection)
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /AI request failed/)
+        .to raise_error(Queryclerk::AIResponseError, /AI request failed/)
     end
   end
 
-  describe AIRecordFinder::Providers::Anthropic do
+  describe Queryclerk::Providers::Anthropic do
     it "posts a native Messages request and extracts the text block" do
       provider, captured = stubbed(
         described_class, config_for(:anthropic),
@@ -217,7 +217,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing content text block/)
+        .to raise_error(Queryclerk::AIResponseError, /missing content text block/)
     end
 
     it "raises AIResponseError when a text block has no text value" do
@@ -228,7 +228,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing content text block/)
+        .to raise_error(Queryclerk::AIResponseError, /missing content text block/)
     end
 
     it "raises AIResponseError surfacing the Anthropic error message" do
@@ -240,7 +240,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /max_tokens: required/)
+        .to raise_error(Queryclerk::AIResponseError, /max_tokens: required/)
     end
 
     it "raises AIResponseError when no text block is present" do
@@ -251,7 +251,7 @@ RSpec.describe AIRecordFinder::Providers do
       )
 
       expect { provider.chat_completion(system_prompt: "s", user_prompt: "u") }
-        .to raise_error(AIRecordFinder::AIResponseError, /missing content text block/)
+        .to raise_error(Queryclerk::AIResponseError, /missing content text block/)
     end
 
     it "respects custom max_tokens and anthropic_version" do
@@ -274,25 +274,25 @@ RSpec.describe AIRecordFinder::Providers do
   describe ".build" do
     it "returns the OpenAI provider for :openai" do
       expect(described_class.build(configuration: config_for(:openai)))
-        .to be_a(AIRecordFinder::Providers::OpenAI)
+        .to be_a(Queryclerk::Providers::OpenAI)
     end
 
     it "returns the Anthropic provider for :anthropic" do
       expect(described_class.build(configuration: config_for(:anthropic)))
-        .to be_a(AIRecordFinder::Providers::Anthropic)
+        .to be_a(Queryclerk::Providers::Anthropic)
     end
 
     it "raises ConfigurationError for an unknown provider" do
       expect { described_class.build(configuration: config_for(:gemini)) }
-        .to raise_error(AIRecordFinder::ConfigurationError, /Unknown provider/)
+        .to raise_error(Queryclerk::ConfigurationError, /Unknown provider/)
     end
 
     it "raises ConfigurationError when the API key is missing" do
-      cfg = AIRecordFinder::Configuration.new
+      cfg = Queryclerk::Configuration.new
       cfg.provider = :anthropic
 
       expect { described_class.build(configuration: cfg) }
-        .to raise_error(AIRecordFinder::ConfigurationError, /Missing API key/)
+        .to raise_error(Queryclerk::ConfigurationError, /Missing API key/)
     end
   end
 end

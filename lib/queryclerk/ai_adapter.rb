@@ -2,7 +2,7 @@
 
 require "json"
 
-module AIRecordFinder
+module Queryclerk
   # Converts natural language + schema prompt into parsed DSL JSON.
   class AIAdapter
     def initialize(client:)

@@ -1,4 +1,4 @@
-# AIRecordFinder Documentation
+# Queryclerk Documentation
 
 This repository is private and uses project-owned documentation.
 

@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe AIRecordFinder do
+RSpec.describe Queryclerk do
   let(:adapter) { instance_double("AIAdapter") }
 
   before do
@@ -50,7 +50,7 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "bad", model: Invoice, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::InvalidDSL, /Unknown field/)
+    end.to raise_error(Queryclerk::InvalidDSL, /Unknown field/)
   end
 
   it "raises InvalidDSL when limit exceeds configured max" do
@@ -63,7 +63,7 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "all", model: Invoice, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::InvalidDSL, /limit must be between 1 and 100/)
+    end.to raise_error(Queryclerk::InvalidDSL, /limit must be between 1 and 100/)
   end
 
   it "raises InvalidDSL for unknown operator" do
@@ -78,7 +78,7 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "bad", model: Invoice, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::InvalidDSL, /Unknown operator/)
+    end.to raise_error(Queryclerk::InvalidDSL, /Unknown operator/)
   end
 
   it "raises UnauthorizedModel for non-whitelisted models" do
@@ -90,7 +90,7 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "anything", model: AuditLog, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::UnauthorizedModel)
+    end.to raise_error(Queryclerk::UnauthorizedModel)
   end
 
   it "raises InvalidDSL for JSON injection attempt with unknown key" do
@@ -106,7 +106,7 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "inject", model: Invoice, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::InvalidDSL, /Unknown DSL keys/)
+    end.to raise_error(Queryclerk::InvalidDSL, /Unknown DSL keys/)
   end
 
   it "supports filtering by associated model fields" do
@@ -131,7 +131,7 @@ RSpec.describe AIRecordFinder do
   end
 
   it "rejects associated-field filter when join is not allowed by policy" do
-    AIRecordFinder.configure do |c|
+    Queryclerk.configure do |c|
       c.allowed_associations = {}
     end
 
@@ -146,6 +146,6 @@ RSpec.describe AIRecordFinder do
 
     expect do
       described_class.query(prompt: "Invoices for alex@example.com", model: Invoice, ai_adapter: adapter)
-    end.to raise_error(AIRecordFinder::InvalidDSL, /Join not allowed by policy: user/)
+    end.to raise_error(Queryclerk::InvalidDSL, /Join not allowed by policy: user/)
   end
 end

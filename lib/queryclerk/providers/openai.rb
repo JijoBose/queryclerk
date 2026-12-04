@@ -2,7 +2,7 @@
 
 require_relative "base"
 
-module AIRecordFinder
+module Queryclerk
   module Providers
     # OpenAI (and OpenAI-compatible) Chat Completions API.
     class OpenAI < Base

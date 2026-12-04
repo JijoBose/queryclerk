@@ -2,7 +2,7 @@
 
 require_relative "base"
 
-module AIRecordFinder
+module Queryclerk
   module Providers
     # Anthropic native Messages API (https://api.anthropic.com/v1/messages).
     #

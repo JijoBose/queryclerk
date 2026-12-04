@@ -2,7 +2,7 @@
 
 require_relative "providers"
 
-module AIRecordFinder
+module Queryclerk
   # Transport facade. Selects the provider configured via
   # `configuration.provider` and delegates chat completion to it.
   #

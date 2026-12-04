@@ -1,6 +1,6 @@
-# AIRecordFinder
+# Queryclerk
 
-`ai_record_finder` converts natural language prompts into safe `ActiveRecord::Relation` objects.
+`queryclerk` converts natural language prompts into safe `ActiveRecord::Relation` objects.
 
 It is designed for B2B Rails applications that need strict query safety, tenant boundaries, and model-level authorization.
 
@@ -11,7 +11,7 @@ Documentation homepage: `docs/HOME.md`
 Add to your Gemfile:
 
 ```ruby
-gem "ai_record_finder"
+gem "queryclerk"
 ```
 
 Then run:
@@ -22,10 +22,10 @@ bundle install
 
 ## Configuration
 
-Add an initializer at `config/initializers/ai_record_finder.rb`:
+Add an initializer at `config/initializers/queryclerk.rb`:
 
 ```ruby
-AIRecordFinder.configure do |config|
+Queryclerk.configure do |config|
   config.api_key = ENV.fetch("OPENAI_API_KEY")
   config.model_name = "gpt-4o-mini"
   config.max_limit = 100
@@ -40,13 +40,13 @@ end
 
 ## Providers
 
-`ai_record_finder` ships with native adapters for two providers. Select one
+`queryclerk` ships with native adapters for two providers. Select one
 with `config.provider` (default: `:openai`).
 
 ### OpenAI (default)
 
 ```ruby
-AIRecordFinder.configure do |config|
+Queryclerk.configure do |config|
   config.provider = :openai
   config.api_key  = ENV.fetch("OPENAI_API_KEY")
   # config.model_name defaults to "gpt-4o-mini"
@@ -67,7 +67,7 @@ auth, `anthropic-version` header, top-level `system` prompt, `content`-block
 responses) — not the OpenAI-compatibility shim.
 
 ```ruby
-AIRecordFinder.configure do |config|
+Queryclerk.configure do |config|
   config.provider = :anthropic
   config.api_key  = ENV.fetch("ANTHROPIC_API_KEY")
   config.model_name = "claude-sonnet-4-6" # default; override for your account access
@@ -84,7 +84,7 @@ provider's defaults unless you assign them explicitly.
 ## Usage
 
 ```ruby
-relation = AIRecordFinder.query(
+relation = Queryclerk.query(
   prompt: "Unpaid invoices above 50000 from last quarter",
   model: Invoice
 )
@@ -97,7 +97,7 @@ For associated-table constraints, reference fields as `association.column` in na
 
 ## Security Model
 
-`ai_record_finder` is fail-closed and built to avoid LLM-to-SQL injection:
+`queryclerk` is fail-closed and built to avoid LLM-to-SQL injection:
 
 - AI is forced to return JSON DSL only (no SQL allowed).
 - AI output is sanitized (markdown/code fences stripped) and JSON-parsed safely.
@@ -113,27 +113,27 @@ For associated-table constraints, reference fields as `association.column` in na
 
 Core components:
 
-- `AIRecordFinder::Configuration`: runtime safety, provider, and API settings.
-- `AIRecordFinder::SchemaIntrospector`: model table/column/association/enum summary.
-- `AIRecordFinder::PromptBuilder`: strict system prompt with schema and DSL contract.
-- `AIRecordFinder::Providers`: provider registry and per-vendor transports
+- `Queryclerk::Configuration`: runtime safety, provider, and API settings.
+- `Queryclerk::SchemaIntrospector`: model table/column/association/enum summary.
+- `Queryclerk::PromptBuilder`: strict system prompt with schema and DSL contract.
+- `Queryclerk::Providers`: provider registry and per-vendor transports
   (`Providers::OpenAI`, `Providers::Anthropic`) built on a shared
   `Providers::Base` (Faraday).
-- `AIRecordFinder::Client`: transport facade that selects and delegates to the
+- `Queryclerk::Client`: transport facade that selects and delegates to the
   configured provider.
-- `AIRecordFinder::AIAdapter`: AI response extraction and JSON parsing.
-- `AIRecordFinder::DSLParser`: validates DSL structure and values.
-- `AIRecordFinder::SafetyGuard`: model authorization, limit policies, join policies, tenant scope.
-- `AIRecordFinder::QueryBuilder`: converts validated DSL into `ActiveRecord::Relation`.
-- `AIRecordFinder::Railtie`: auto-load support in Rails.
+- `Queryclerk::AIAdapter`: AI response extraction and JSON parsing.
+- `Queryclerk::DSLParser`: validates DSL structure and values.
+- `Queryclerk::SafetyGuard`: model authorization, limit policies, join policies, tenant scope.
+- `Queryclerk::QueryBuilder`: converts validated DSL into `ActiveRecord::Relation`.
+- `Queryclerk::Railtie`: auto-load support in Rails.
 
 ## Error Types
 
-- `AIRecordFinder::InvalidModelError`
-- `AIRecordFinder::InvalidDSL`
-- `AIRecordFinder::AIResponseError`
-- `AIRecordFinder::UnauthorizedModel`
-- `AIRecordFinder::ConfigurationError` (missing API key, unknown provider)
+- `Queryclerk::InvalidModelError`
+- `Queryclerk::InvalidDSL`
+- `Queryclerk::AIResponseError`
+- `Queryclerk::UnauthorizedModel`
+- `Queryclerk::ConfigurationError` (missing API key, unknown provider)
 
 ## Testing
 

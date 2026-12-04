@@ -3,7 +3,7 @@
 require "faraday"
 require "json"
 
-module AIRecordFinder
+module Queryclerk
   module Providers
     # Shared HTTP transport for chat-style LLM providers.
     #
@@ -74,7 +74,7 @@ module AIRecordFinder
       def validate_configuration!
         return unless configuration.api_key.to_s.strip.empty?
 
-        raise ConfigurationError, "Missing API key. Set AIRecordFinder.configure { |c| c.api_key = ... }"
+        raise ConfigurationError, "Missing API key. Set Queryclerk.configure { |c| c.api_key = ... }"
       end
 
       # --- Provider contract (subclasses must override) ---

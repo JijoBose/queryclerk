@@ -2,7 +2,7 @@
 
 require "json"
 
-module AIRecordFinder
+module Queryclerk
   # Builds strict prompts so the AI emits only the expected JSON DSL.
   class PromptBuilder
     ALLOWED_OPERATORS = %w[eq gt lt gte lte between in like].freeze

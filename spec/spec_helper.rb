@@ -4,7 +4,7 @@ require "bundler/setup"
 require "active_record"
 require "sqlite3"
 require "rspec"
-require_relative "../lib/ai_record_finder"
+require_relative "../lib/queryclerk"
 
 ActiveRecord::Base.establish_connection(adapter: "sqlite3", database: ":memory:")
 
@@ -48,9 +48,9 @@ RSpec.configure do |config|
   config.before do
     User.delete_all
     Invoice.delete_all
-    AIRecordFinder.reset_configuration!
+    Queryclerk.reset_configuration!
 
-    AIRecordFinder.configure do |c|
+    Queryclerk.configure do |c|
       c.api_key = "test-api-key"
       c.model_name = "gpt-4o-mini"
       c.max_limit = 100

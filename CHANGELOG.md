@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Changed
+- Renamed the gem from `ai_record_finder` to `queryclerk` and the Ruby module from `AIRecordFinder` to `Queryclerk`. Require `queryclerk` and call `Queryclerk.configure` / `Queryclerk.query`.
+
 ## [0.2.0] - 2026-05-30
 
 ### Added
