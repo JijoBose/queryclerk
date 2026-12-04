@@ -1,32 +1,32 @@
 # frozen_string_literal: true
 
-require_relative "ai_record_finder/version"
-require_relative "ai_record_finder/errors"
-require_relative "ai_record_finder/configuration"
-require_relative "ai_record_finder/providers"
-require_relative "ai_record_finder/client"
-require_relative "ai_record_finder/schema_introspector"
-require_relative "ai_record_finder/prompt_builder"
-require_relative "ai_record_finder/ai_adapter"
-require_relative "ai_record_finder/dsl_parser"
-require_relative "ai_record_finder/query_builder"
-require_relative "ai_record_finder/safety_guard"
+require_relative "queryclerk/version"
+require_relative "queryclerk/errors"
+require_relative "queryclerk/configuration"
+require_relative "queryclerk/providers"
+require_relative "queryclerk/client"
+require_relative "queryclerk/schema_introspector"
+require_relative "queryclerk/prompt_builder"
+require_relative "queryclerk/ai_adapter"
+require_relative "queryclerk/dsl_parser"
+require_relative "queryclerk/query_builder"
+require_relative "queryclerk/safety_guard"
 
 begin
-  require_relative "ai_record_finder/railtie"
+  require_relative "queryclerk/railtie"
 rescue LoadError
   # Rails is optional outside Rails applications.
 end
 
 # Main entry point for natural-language to ActiveRecord query translation.
-module AIRecordFinder
+module Queryclerk
   class << self
-    # @return [AIRecordFinder::Configuration]
+    # @return [Queryclerk::Configuration]
     def configuration
       @configuration ||= Configuration.new
     end
 
-    # @yieldparam config [AIRecordFinder::Configuration]
+    # @yieldparam config [Queryclerk::Configuration]
     def configure
       yield(configuration)
     end

@@ -1,6 +1,6 @@
-# AIRecordFinder Documentation
+# Queryclerk Documentation
 
-This repository is private and uses project-owned documentation.
+Documentation page: https://jijobose.com/libraries/queryclerk
 
 ## Start Here
 

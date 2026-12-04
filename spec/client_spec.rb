@@ -3,7 +3,7 @@
 require "spec_helper"
 require "json"
 
-RSpec.describe AIRecordFinder::Client do
+RSpec.describe Queryclerk::Client do
   def stub_connection(base_url, expected_path, response)
     stubs = Faraday::Adapter::Test::Stubs.new
     stubs.post(expected_path) do |_env|
@@ -13,7 +13,7 @@ RSpec.describe AIRecordFinder::Client do
   end
 
   it "delegates to the OpenAI provider by default" do
-    cfg = AIRecordFinder::Configuration.new.tap { |c| c.api_key = "k" }
+    cfg = Queryclerk::Configuration.new.tap { |c| c.api_key = "k" }
     conn = stub_connection(
       cfg.api_base_url, "/v1/chat/completions",
       { "choices" => [{ "message" => { "content" => "openai-out" } }] }
@@ -25,7 +25,7 @@ RSpec.describe AIRecordFinder::Client do
   end
 
   it "delegates to the Anthropic provider when configured" do
-    cfg = AIRecordFinder::Configuration.new.tap do |c|
+    cfg = Queryclerk::Configuration.new.tap do |c|
       c.api_key = "k"
       c.provider = :anthropic
     end
@@ -40,9 +40,9 @@ RSpec.describe AIRecordFinder::Client do
   end
 
   it "raises ConfigurationError when the API key is missing" do
-    cfg = AIRecordFinder::Configuration.new
+    cfg = Queryclerk::Configuration.new
 
     expect { described_class.new(configuration: cfg) }
-      .to raise_error(AIRecordFinder::ConfigurationError, /Missing API key/)
+      .to raise_error(Queryclerk::ConfigurationError, /Missing API key/)
   end
 end

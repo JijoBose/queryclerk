@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe AIRecordFinder::Configuration do
+RSpec.describe Queryclerk::Configuration do
   subject(:config) { described_class.new }
 
   it "defaults to the OpenAI provider with its model and base URL" do

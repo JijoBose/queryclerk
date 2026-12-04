@@ -2,11 +2,11 @@
 
 require "rails/railtie"
 
-module AIRecordFinder
+module Queryclerk
   # Rails integration hook.
   class Railtie < Rails::Railtie
-    initializer "ai_record_finder.configure" do
-      AIRecordFinder.configuration
+    initializer "queryclerk.configure" do
+      Queryclerk.configuration
     end
   end
 end

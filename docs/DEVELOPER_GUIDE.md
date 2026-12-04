@@ -1,6 +1,6 @@
 # Developer Guide (Basic)
 
-This guide explains how to use `ai_record_finder` in a Rails app.
+This guide explains how to use `queryclerk` in a Rails app.
 
 ## 1. Install
 
@@ -8,7 +8,7 @@ Add the gem:
 
 ```ruby
 # Gemfile
-gem "ai_record_finder"
+gem "queryclerk"
 ```
 
 Install dependencies:
@@ -22,8 +22,8 @@ bundle install
 Create an initializer:
 
 ```ruby
-# config/initializers/ai_record_finder.rb
-AIRecordFinder.configure do |config|
+# config/initializers/queryclerk.rb
+Queryclerk.configure do |config|
   config.api_key = ENV.fetch("OPENAI_API_KEY")
   config.model_name = "gpt-4o-mini"
   config.max_limit = 100
@@ -43,7 +43,7 @@ end
 Use natural language + model:
 
 ```ruby
-relation = AIRecordFinder.query(
+relation = Queryclerk.query(
   prompt: "Unpaid invoices above 50000 from last quarter",
   model: Invoice
 )
@@ -103,13 +103,13 @@ This helps enforce tenant boundaries by default.
 
 ## 7. Common Errors
 
-- `AIRecordFinder::UnauthorizedModel`
+- `Queryclerk::UnauthorizedModel`
 : model is not in `allowed_models`.
-- `AIRecordFinder::InvalidModelError`
+- `Queryclerk::InvalidModelError`
 : model is not an ActiveRecord model.
-- `AIRecordFinder::InvalidDSL`
+- `Queryclerk::InvalidDSL`
 : AI returned unsupported fields/operators/keys/limit.
-- `AIRecordFinder::AIResponseError`
+- `Queryclerk::AIResponseError`
 : AI response was invalid or API call failed.
 
 ## 8. Basic Controller Example
@@ -117,13 +117,13 @@ This helps enforce tenant boundaries by default.
 ```ruby
 class InvoicesController < ApplicationController
   def search
-    relation = AIRecordFinder.query(
+    relation = Queryclerk.query(
       prompt: params[:q],
       model: Invoice
     )
 
     @invoices = relation.limit(50)
-  rescue AIRecordFinder::Error => e
+  rescue Queryclerk::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
   end
 end
@@ -137,7 +137,7 @@ Run library tests:
 bundle exec rspec
 ```
 
-For app-level tests, mock `AIRecordFinder.query` in controller/service specs and assert:
+For app-level tests, mock `Queryclerk.query` in controller/service specs and assert:
 
 - It returns a relation.
 - Unauthorized models are rejected.

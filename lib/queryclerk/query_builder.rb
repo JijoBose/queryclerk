@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
+module Queryclerk
   # Builds an ActiveRecord::Relation from validated DSL.
   class QueryBuilder
     def initialize(model:, dsl:, configuration:)

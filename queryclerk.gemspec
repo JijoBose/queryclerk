@@ -1,21 +1,22 @@
 # frozen_string_literal: true
 
-require_relative "lib/ai_record_finder/version"
+require_relative "lib/queryclerk/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "ai_record_finder"
-  spec.version = AIRecordFinder::VERSION
+  spec.name = "queryclerk"
+  spec.version = Queryclerk::VERSION
   spec.authors = ["Jijo Bose"]
   spec.email = ["bosejijo@gmail.com"]
 
   spec.summary = "Natural language to safe ActiveRecord::Relation queries"
-  spec.description = "AIRecordFinder converts natural language into validated, schema-aware and tenant-safe ActiveRecord queries via an AI-generated JSON DSL."
-  spec.homepage = "https://ai-record-finder.local/docs"
-  spec.license = "AGPL-3.0-only"
+  spec.description = "Queryclerk converts natural language into validated, schema-aware and tenant-safe ActiveRecord queries via an AI-generated JSON DSL."
+  spec.homepage = "https://jijobose.com/libraries/queryclerk"
+  spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["changelog_uri"] = "#{spec.homepage}/CHANGELOG.md"
+  spec.metadata["changelog_uri"] = spec.homepage
+  spec.metadata["source_code_uri"] = "https://github.com/JijoBose/queryclerk.git"
 
   gemspec = File.basename(__FILE__)
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|

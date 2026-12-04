@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
+module Queryclerk
   # Centralized policy checks that enforce fail-closed query safety.
   class SafetyGuard
     class << self

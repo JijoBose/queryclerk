@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
-  # Runtime configuration for AIRecordFinder.
+module Queryclerk
+  # Runtime configuration for Queryclerk.
   class Configuration
     DEFAULT_PROVIDER = :openai
     DEFAULT_MAX_LIMIT = 100

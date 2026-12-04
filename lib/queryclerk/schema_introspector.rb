@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AIRecordFinder
+module Queryclerk
   # Extracts a safe summary of model schema that can be sent to the AI.
   class SchemaIntrospector
     def initialize(model)
